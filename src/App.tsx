@@ -1,50 +1,88 @@
-import { useState } from "react";
-import reactLogo from "./assets/react.svg";
-import { invoke } from "@tauri-apps/api/core";
-import "./App.css";
+import { useEffect } from 'react';
+import { useAppStore } from '@/stores/appStore';
+import { ChatView } from '@/components/ChatView';
+import { DAGCanvas } from '@/components/DAGCanvas';
+import { ContextLens } from '@/components/ContextLens';
+import { GitBranch, FolderOpen, Plus } from 'lucide-react';
+import './App.css';
 
 function App() {
-  const [greetMsg, setGreetMsg] = useState("");
-  const [name, setName] = useState("");
+  const {
+    projectRoot,
+    setProjectRoot,
+    isInitialized,
+    initProject,
+    loadStatus,
+    loadCommits,
+    loadBranches,
+    loadPromptPack,
+    currentBranch,
+    error,
+  } = useAppStore();
 
-  async function greet() {
-    // Learn more about Tauri commands at https://tauri.app/develop/calling-rust/
-    setGreetMsg(await invoke("greet", { name }));
-  }
+  // Initialize with current directory for demo
+  useEffect(() => {
+    // Use D:\ContextTree as default project for demo
+    setProjectRoot('D:\\ContextTree');
+  }, []);
+
+  useEffect(() => {
+    if (projectRoot && !isInitialized) {
+      // Try to load existing project first
+      loadStatus().then(() => {
+        loadCommits();
+        loadBranches();
+        loadPromptPack();
+      }).catch(() => {
+        // Project not initialized yet
+      });
+    }
+  }, [projectRoot]);
+
+  const handleInit = async () => {
+    await initProject();
+    await loadPromptPack();
+  };
 
   return (
-    <main className="container">
-      <h1>Welcome to Tauri + React</h1>
+    <div className="app">
+      <header className="app-header">
+        <div className="logo">
+          <GitBranch size={24} />
+          <h1>Context Git</h1>
+        </div>
+        <div className="header-info">
+          <span className="project-path">
+            <FolderOpen size={14} />
+            {projectRoot || 'No project'}
+          </span>
+          {!isInitialized && (
+            <button onClick={handleInit} className="init-btn">
+              <Plus size={14} />
+              Initialize
+            </button>
+          )}
+        </div>
+      </header>
 
-      <div className="row">
-        <a href="https://vite.dev" target="_blank">
-          <img src="/vite.svg" className="logo vite" alt="Vite logo" />
-        </a>
-        <a href="https://tauri.app" target="_blank">
-          <img src="/tauri.svg" className="logo tauri" alt="Tauri logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
-      </div>
-      <p>Click on the Tauri, Vite, and React logos to learn more.</p>
+      {error && (
+        <div className="error-banner">
+          {error}
+        </div>
+      )}
 
-      <form
-        className="row"
-        onSubmit={(e) => {
-          e.preventDefault();
-          greet();
-        }}
-      >
-        <input
-          id="greet-input"
-          onChange={(e) => setName(e.currentTarget.value)}
-          placeholder="Enter a name..."
-        />
-        <button type="submit">Greet</button>
-      </form>
-      <p>{greetMsg}</p>
-    </main>
+      <main className="app-main">
+        <div className="panel dag-panel">
+          <DAGCanvas />
+        </div>
+        <div className="panel chat-panel">
+          <ChatView />
+        </div>
+        <div className="panel lens-panel">
+          <ContextLens />
+        </div>
+      </main>
+    </div>
   );
 }
 
