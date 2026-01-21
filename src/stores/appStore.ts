@@ -1,6 +1,21 @@
 import { create } from 'zustand';
-import { invoke } from '@tauri-apps/api/core';
 import type { CommitNode, MessageNode, Ref, PromptPack, ModuleSuggestion } from '@/types';
+
+// Check if running in Tauri (Tauri 2.x uses __TAURI_INTERNALS__)
+const isTauri = () => {
+    return typeof window !== 'undefined' &&
+        ('__TAURI__' in window || '__TAURI_INTERNALS__' in window);
+};
+
+// Safe invoke wrapper
+const safeInvoke = async <T>(command: string, args?: Record<string, unknown>): Promise<T> => {
+    if (!isTauri()) {
+        console.warn(`[Mock] invoke('${command}') - not in Tauri environment`);
+        throw new Error('Not running in Tauri environment');
+    }
+    const { invoke } = await import('@tauri-apps/api/core');
+    return invoke<T>(command, args);
+};
 
 interface AppState {
     // Project state
@@ -64,7 +79,7 @@ export const useAppStore = create<AppState>((set, get) => ({
         const { projectRoot } = get();
         set({ isLoading: true, error: null });
         try {
-            await invoke('ctx_init', { projectRoot });
+            await safeInvoke('ctx_init', { projectRoot });
             set({ isInitialized: true });
             await get().loadStatus();
             await get().loadCommits();
@@ -79,21 +94,28 @@ export const useAppStore = create<AppState>((set, get) => ({
     loadStatus: async () => {
         const { projectRoot } = get();
         try {
-            const status = await invoke<{ currentBranch: string; headCommit: string }>('ctx_status', { projectRoot });
+            const status = await safeInvoke<{ currentBranch: string; headCommit: string }>('ctx_status', { projectRoot });
             set({
                 currentBranch: status.currentBranch,
                 headCommit: status.headCommit,
-                isInitialized: true
+                isInitialized: true,
+                error: null,
             });
         } catch (e) {
-            set({ error: String(e) });
+            // Don't show error for uninitialized project - this is expected
+            const errorMsg = String(e);
+            if (errorMsg.includes('unable to open database') || errorMsg.includes('Not running in Tauri')) {
+                set({ isInitialized: false, error: null });
+            } else {
+                set({ error: errorMsg });
+            }
         }
     },
 
     loadCommits: async () => {
         const { projectRoot } = get();
         try {
-            const commits = await invoke<CommitNode[]>('ctx_log', { projectRoot, limit: 100 });
+            const commits = await safeInvoke<CommitNode[]>('ctx_log', { projectRoot, limit: 100 });
             set({ commits });
         } catch (e) {
             set({ error: String(e) });
@@ -103,7 +125,7 @@ export const useAppStore = create<AppState>((set, get) => ({
     loadBranches: async () => {
         const { projectRoot } = get();
         try {
-            const branches = await invoke<Ref[]>('ctx_branch_list', { projectRoot });
+            const branches = await safeInvoke<Ref[]>('ctx_branch_list', { projectRoot });
             set({ branches });
         } catch (e) {
             set({ error: String(e) });
@@ -113,7 +135,7 @@ export const useAppStore = create<AppState>((set, get) => ({
     loadPromptPack: async () => {
         const { projectRoot } = get();
         try {
-            const pack = await invoke<PromptPack>('ctx_pack', { projectRoot });
+            const pack = await safeInvoke<PromptPack>('ctx_pack', { projectRoot });
             set({ promptPack: pack });
         } catch (e) {
             set({ error: String(e) });
@@ -124,7 +146,7 @@ export const useAppStore = create<AppState>((set, get) => ({
         const { projectRoot } = get();
         set({ isLoading: true });
         try {
-            await invoke('ctx_commit', {
+            await safeInvoke('ctx_commit', {
                 projectRoot,
                 message,
                 userMessage: userMsg,
@@ -142,7 +164,7 @@ export const useAppStore = create<AppState>((set, get) => ({
     createBranch: async (name) => {
         const { projectRoot } = get();
         try {
-            await invoke('ctx_branch_create', { projectRoot, branchName: name });
+            await safeInvoke('ctx_branch_create', { projectRoot, branchName: name });
             await get().loadBranches();
         } catch (e) {
             set({ error: String(e) });
@@ -153,7 +175,7 @@ export const useAppStore = create<AppState>((set, get) => ({
         const { projectRoot } = get();
         set({ isLoading: true });
         try {
-            await invoke('ctx_checkout', { projectRoot, target });
+            await safeInvoke('ctx_checkout', { projectRoot, target });
             await get().loadStatus();
             await get().loadCommits();
         } catch (e) {
@@ -169,7 +191,7 @@ export const useAppStore = create<AppState>((set, get) => ({
 
     detectModules: async (text) => {
         try {
-            const suggestions = await invoke<ModuleSuggestion[]>('ctx_suggest_modules', { text });
+            const suggestions = await safeInvoke<ModuleSuggestion[]>('ctx_suggest_modules', { text });
             set({ suggestions });
         } catch (e) {
             set({ error: String(e) });

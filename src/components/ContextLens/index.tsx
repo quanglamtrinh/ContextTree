@@ -1,6 +1,5 @@
 import React from 'react';
 import { useAppStore } from '@/stores/appStore';
-import { invoke } from '@tauri-apps/api/core';
 import {
     Pin,
     FileText,
@@ -24,12 +23,18 @@ export function ContextLens() {
 
     const handleExport = async (format: string) => {
         try {
+            // Check if in Tauri environment (Tauri 2.x uses __TAURI_INTERNALS__)
+            if (typeof window === 'undefined' || !('__TAURI__' in window || '__TAURI_INTERNALS__' in window)) {
+                alert('Export only works in Tauri app.\nRun: npm run tauri dev');
+                return;
+            }
+            const { invoke } = await import('@tauri-apps/api/core');
             const result = await invoke<string>('ctx_export', { projectRoot, format });
-            // Copy to clipboard
             await navigator.clipboard.writeText(result);
             alert(`Exported to clipboard as ${format}!`);
         } catch (e) {
             console.error('Export failed:', e);
+            alert('Export failed: ' + String(e));
         }
     };
 
