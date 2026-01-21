@@ -1,6 +1,7 @@
 mod db;
 mod types;
 mod git_ops;
+mod context;
 mod commands;
 
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
@@ -15,6 +16,10 @@ pub fn run() {
             commands::ctx_commit,
             commands::ctx_log,
             commands::ctx_status,
+            commands::ctx_pack,
+            commands::ctx_export,
+            commands::ctx_checkpoint,
+            commands::ctx_suggest_modules,
         ])
         .run(tauri::generate_context!())
         .expect("error while running tauri application");

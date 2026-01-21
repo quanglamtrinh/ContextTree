@@ -1,5 +1,6 @@
 use crate::db::Database;
 use crate::git_ops;
+use crate::context::{packer, checkpoint, suggest};
 use crate::types::{CommitNode, Ref};
 use std::path::PathBuf;
 use tauri::command;
@@ -87,3 +88,46 @@ pub fn ctx_status(project_root: String) -> Result<serde_json::Value, String> {
         "headCommit": head_commit,
     }))
 }
+
+// ===== Context Engine Commands =====
+
+#[command]
+pub fn ctx_pack(project_root: String) -> Result<packer::PromptPack, String> {
+    let root_path = PathBuf::from(&project_root);
+    let db_path = root_path.join(".chattree/graph.db");
+    let db = Database::new(&db_path).map_err(|e| e.to_string())?;
+    
+    packer::build_prompt_pack(&db, &root_path)
+}
+
+#[command]
+pub fn ctx_export(project_root: String, format: String) -> Result<String, String> {
+    let root_path = PathBuf::from(&project_root);
+    let db_path = root_path.join(".chattree/graph.db");
+    let db = Database::new(&db_path).map_err(|e| e.to_string())?;
+    
+    let pack = packer::build_prompt_pack(&db, &root_path)?;
+    
+    match format.as_str() {
+        "md" | "markdown" => Ok(packer::format_as_markdown(&pack)),
+        "cursorrules" => Ok(packer::format_as_cursorrules(&pack)),
+        "json" => serde_json::to_string_pretty(&pack).map_err(|e| e.to_string()),
+        _ => Err(format!("Unknown format: {}", format)),
+    }
+}
+
+#[command]
+pub fn ctx_checkpoint(project_root: String, summary: String) -> Result<String, String> {
+    let db_path = PathBuf::from(&project_root).join(".chattree/graph.db");
+    let db = Database::new(&db_path).map_err(|e| e.to_string())?;
+    
+    checkpoint::create_checkpoint(&db, &summary, 0)
+        .map(|id| format!("Created checkpoint {}", &id[..8]))
+        .map_err(|e| format!("Failed to create checkpoint: {}", e))
+}
+
+#[command]
+pub fn ctx_suggest_modules(text: String) -> Vec<suggest::ModuleSuggestion> {
+    suggest::detect_modules(&text)
+}
+
