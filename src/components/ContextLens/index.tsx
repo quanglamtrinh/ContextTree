@@ -248,11 +248,14 @@ export function ContextLens() {
                         )}
                     </div>
 
-                    {/* Context Knowledge Section - V3 State */}
+                    {/* Context Knowledge Section - Delta Packet + V3 State */}
                     {(() => {
-                        const stateV3 = selectedNode.snapshot?.state_v3;
-                        const summary = selectedNode.snapshot?.summary;
-                        const hasSummary = !!summary;
+                        const snapshot = selectedNode.snapshot;
+                        const stateV3 = snapshot?.state_v3;
+                        const summary = snapshot?.summary;
+                        const beliefs = snapshot?.beliefs || [];
+                        const assumptions = snapshot?.assumptions || [];
+                        const uncertainties = snapshot?.uncertainties || [];
                         const truths = stateV3?.truths || {};
                         const constraints = stateV3?.constraints || {};
                         const pointers = stateV3?.pointers || {};
@@ -269,7 +272,8 @@ export function ContextLens() {
                         const openBlockers = Object.values(blockers).filter((b: any) => b.status === 'open');
                         const openInvestigations = Object.values(investigations).filter((i: any) => i.status === 'open');
 
-                        const hasContent = hasSummary || facts.length > 0 || decisions.length > 0
+                        const hasContent = !!summary || beliefs.length > 0 || assumptions.length > 0
+                            || uncertainties.length > 0 || facts.length > 0 || decisions.length > 0
                             || otherTruths.length > 0 || constraintsList.length > 0 || pointersList.length > 0
                             || openBlockers.length > 0 || openInvestigations.length > 0;
 
@@ -277,13 +281,55 @@ export function ContextLens() {
 
                         return (
                             <div className="context-knowledge">
-                                {hasSummary && (
+                                {!!summary && (
                                     <div className="knowledge-item">
                                         <div className="knowledge-header">
                                             <FileText size={12} />
                                             <span>Summary</span>
                                         </div>
                                         <p className="knowledge-text">{summary}</p>
+                                    </div>
+                                )}
+
+                                {beliefs.length > 0 && (
+                                    <div className="knowledge-item">
+                                        <div className="knowledge-header">
+                                            <Brain size={12} />
+                                            <span>Beliefs</span>
+                                        </div>
+                                        <ul className="knowledge-list">
+                                            {beliefs.map((b: string, i: number) => (
+                                                <li key={i}>{b}</li>
+                                            ))}
+                                        </ul>
+                                    </div>
+                                )}
+
+                                {assumptions.length > 0 && (
+                                    <div className="knowledge-item">
+                                        <div className="knowledge-header">
+                                            <AlertCircle size={12} />
+                                            <span>Assumptions</span>
+                                        </div>
+                                        <ul className="knowledge-list">
+                                            {assumptions.map((a: string, i: number) => (
+                                                <li key={i}>{a}</li>
+                                            ))}
+                                        </ul>
+                                    </div>
+                                )}
+
+                                {uncertainties.length > 0 && (
+                                    <div className="knowledge-item">
+                                        <div className="knowledge-header">
+                                            <HelpCircle size={12} />
+                                            <span>Uncertainties</span>
+                                        </div>
+                                        <ul className="knowledge-list">
+                                            {uncertainties.map((u: string, i: number) => (
+                                                <li key={i}>{u}</li>
+                                            ))}
+                                        </ul>
                                     </div>
                                 )}
 

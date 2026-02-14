@@ -26,15 +26,25 @@ export interface CommitNode {
 
 // Model snapshot from MCP server (what the model believes)
 export interface ModelSnapshot {
-    node_id: string;
-    title: string;
-    summary: string;
-    beliefs: string[];
-    assumptions: string[];
-    uncertainties: string[];
-    confidence: number;
-    next_actions: string[];
-    created_at: string;
+    node_id?: string;
+    title?: string;
+    summary?: string;
+    beliefs?: string[];
+    assumptions?: string[];
+    uncertainties?: string[];
+    confidence?: number;
+    next_actions?: string[];
+    created_at?: string;
+    // V3 state data (truths, constraints, pointers, etc.)
+    state_v3?: {
+        intent: string | null;
+        truths: Record<string, { key: string; value: string; domain?: string; source: string }>;
+        constraints: Record<string, { key: string; value: string; type: string; source: string }>;
+        blockers: Record<string, any>;
+        investigations: Record<string, any>;
+        implementation_map: Record<string, any>;
+        pointers: Record<string, { type: string; path: string; context?: string; created_at: string }>;
+    };
 }
 
 // Context pack with decisions, facts, and tags (MVP v2)

@@ -51,7 +51,7 @@
 
 .dag-container {
     flex: 1;
-    background: linear-gradient(135deg, #fafbfd 0%, #f5f7fa 100%);
+    background: var(--bg-primary);
 }
 
 /* Tree Node Base Styles */
@@ -78,8 +78,8 @@
 
 /* Root Node - Special styling */
 .root-node {
-    background: linear-gradient(135deg, #f0e6ff 0%, #e8f0ff 100%);
-    border-color: var(--accent-light);
+    background: var(--bg-tertiary);
+    border-color: var(--accent);
     min-height: 70px;
 }
 

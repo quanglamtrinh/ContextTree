@@ -419,6 +419,9 @@ server.setRequestHandler(CallToolRequestSchema, async (request) => {
                         snapshot: snapshot ? {
                             title: snapshot.title,
                             summary: snapshot.summary,
+                            beliefs: snapshot.beliefs,
+                            assumptions: snapshot.assumptions,
+                            uncertainties: snapshot.uncertainties,
                         } : undefined,
                         state_v3: stateV3 ? {
                             intent: stateV3.intent,

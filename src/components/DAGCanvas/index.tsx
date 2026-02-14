@@ -76,15 +76,15 @@ function MessageNode({ data }: { data: any }) {
     );
 }
 
-// Branch color palette
+// Branch color palette (Solarized)
 const BRANCH_COLORS: Record<string, string> = {
-    'main': '#6366f1',
-    'feature/oauth': '#10B981',
-    'feature/mobile': '#F59E0B',
+    'main': '#268bd2',
+    'feature/oauth': '#2aa198',
+    'feature/mobile': '#b58900',
 };
 
 function getBranchColor(branchName: string): string {
-    return BRANCH_COLORS[branchName] || '#8B5CF6';
+    return BRANCH_COLORS[branchName] || '#6c71c4';
 }
 
 const nodeTypes = {
@@ -306,11 +306,11 @@ export function DAGCanvas() {
                     minZoom={0.2}
                     maxZoom={2}
                 >
-                    <Background color="#ddd" gap={24} />
+                    <Background color="#d3cbb7" gap={24} />
                     <Controls />
                     <MiniMap
                         nodeColor={(n) => getBranchColor((n.data as { branchName?: string } | undefined)?.branchName || 'main')}
-                        maskColor="rgba(248, 249, 252, 0.9)"
+                        maskColor="rgba(253, 246, 227, 0.9)"
                     />
                 </ReactFlow>
             </div>

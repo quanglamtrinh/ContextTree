@@ -30,10 +30,13 @@ interface TreeEvent {
     rev?: number;
     error_code?: string;
     message?: string; // legacy
-    // snapshot (title + summary only in v3)
+    // snapshot (title + summary + model observations, no confidence)
     snapshot?: {
         title: string;
         summary: string;
+        beliefs?: string[];
+        assumptions?: string[];
+        uncertainties?: string[];
     };
     // V3 state for context display (truths, constraints, pointers, etc.)
     state_v3?: {
