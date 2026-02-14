@@ -1,0 +1,17 @@
+{
+  "folders": [
+    {
+      "name": "context-tree",
+      "path": "."
+    },
+    {
+      "name": "projects",
+      "path": "projects"
+    }
+  ],
+  "settings": {
+    "files.exclude": {
+      "**/.tree": false
+    }
+  }
+}

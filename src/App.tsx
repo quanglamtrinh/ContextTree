@@ -1,47 +1,35 @@
-import { useEffect } from 'react';
 import { useAppStore } from '@/stores/appStore';
+import { useTreeSync } from '@/hooks/useTreeSync';
 import { ChatView } from '@/components/ChatView';
 import { DAGCanvas } from '@/components/DAGCanvas';
 import { ContextLens } from '@/components/ContextLens';
-import { GitBranch, FolderOpen, Plus } from 'lucide-react';
+import { GitBranch, FolderOpen, ChevronDown, TreePine } from 'lucide-react';
 import './App.css';
 
 function App() {
+  // Real-time sync with MCP server
+  const { switchProject } = useTreeSync();
+
   const {
     projectRoot,
     setProjectRoot,
-    isInitialized,
-    initProject,
-    loadStatus,
-    loadCommits,
-    loadBranches,
-    loadPromptPack,
-    currentBranch,
+    availableProjects,
     error,
   } = useAppStore();
 
-  // Initialize with current directory for demo
-  useEffect(() => {
-    // Use D:\ContextTree as default project for demo
-    setProjectRoot('D:\\ContextTree');
-  }, []);
+  // Derive current project name from path
+  const currentProjectName = (() => {
+    if (!projectRoot) return 'No project';
+    const match = availableProjects.find(p => p.path === projectRoot);
+    if (match) return match.name;
+    // Fallback: extract last folder
+    const parts = projectRoot.replace(/\\/g, '/').split('/');
+    return parts[parts.length - 1] || projectRoot;
+  })();
 
-  useEffect(() => {
-    if (projectRoot && !isInitialized) {
-      // Try to load existing project first
-      loadStatus().then(() => {
-        loadCommits();
-        loadBranches();
-        loadPromptPack();
-      }).catch(() => {
-        // Project not initialized yet
-      });
-    }
-  }, [projectRoot]);
-
-  const handleInit = async () => {
-    await initProject();
-    await loadPromptPack();
+  const handleProjectSwitch = (newPath: string) => {
+    setProjectRoot(newPath);
+    switchProject(newPath);
   };
 
   return (
@@ -49,19 +37,32 @@ function App() {
       <header className="app-header">
         <div className="logo">
           <GitBranch size={24} />
-          <h1>Context Git</h1>
+          <h1>Context Tree</h1>
         </div>
         <div className="header-info">
+          {/* Project Picker */}
+          <div className="project-picker">
+            <TreePine size={14} />
+            <select
+              className="project-select"
+              value={projectRoot}
+              onChange={(e) => handleProjectSwitch(e.target.value)}
+            >
+              {availableProjects.length === 0 && (
+                <option value={projectRoot}>{currentProjectName}</option>
+              )}
+              {availableProjects.map((proj) => (
+                <option key={proj.path} value={proj.path}>
+                  {proj.name}{proj.hasTree ? '' : ' (new)'}
+                </option>
+              ))}
+            </select>
+            <ChevronDown size={14} className="select-arrow" />
+          </div>
           <span className="project-path">
             <FolderOpen size={14} />
             {projectRoot || 'No project'}
           </span>
-          {!isInitialized && (
-            <button onClick={handleInit} className="init-btn">
-              <Plus size={14} />
-              Initialize
-            </button>
-          )}
         </div>
       </header>
 

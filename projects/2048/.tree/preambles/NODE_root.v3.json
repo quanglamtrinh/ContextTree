@@ -1,0 +1,15 @@
+{
+  "version": "3.0",
+  "node_id": "NODE_root",
+  "parent_id": null,
+  "active_branch": "main",
+  "intent": null,
+  "truths": {},
+  "constraints": {},
+  "blockers_open": {},
+  "resolved_blockers_count": 0,
+  "investigations_open": {},
+  "implementation_map_active": {},
+  "pointers": {},
+  "change_log": []
+}

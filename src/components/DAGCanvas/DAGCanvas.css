@@ -1,0 +1,235 @@
+/* DAG Canvas - Light Theme Tree Layout */
+
+.dag-canvas {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    background: var(--bg-secondary);
+}
+
+.dag-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--border-light);
+    gap: 16px;
+}
+
+.dag-header h2 {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.dag-legend {
+    display: flex;
+    gap: 16px;
+    flex: 1;
+    justify-content: center;
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--text-secondary);
+    padding: 4px 10px;
+    background: var(--bg-tertiary);
+    border-radius: 20px;
+}
+
+.commit-count {
+    font-size: 12px;
+    color: var(--text-muted);
+    background: var(--bg-tertiary);
+    padding: 4px 12px;
+    border-radius: 20px;
+}
+
+.dag-container {
+    flex: 1;
+    background: linear-gradient(135deg, #fafbfd 0%, #f5f7fa 100%);
+}
+
+/* Tree Node Base Styles */
+.tree-node {
+    width: 180px;
+    min-height: 70px;
+    background: var(--bg-secondary);
+    border: 2px solid var(--border);
+    border-radius: var(--radius);
+    padding: 12px 14px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    box-shadow: var(--shadow-sm);
+}
+
+.tree-node:hover {
+    border-color: var(--accent);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-lg);
+}
+
+/* Root Node - Special styling */
+.root-node {
+    background: linear-gradient(135deg, #f0e6ff 0%, #e8f0ff 100%);
+    border-color: var(--accent-light);
+    min-height: 70px;
+}
+
+.root-node .node-header {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.root-node .node-icon {
+    color: var(--accent);
+}
+
+.root-node .node-label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    color: var(--accent);
+    text-transform: uppercase;
+}
+
+.root-node .node-message {
+    font-size: 13px;
+    color: var(--text-primary);
+    line-height: 1.4;
+    font-weight: 500;
+}
+
+/* Message Node */
+.message-node .node-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 6px;
+}
+
+.node-number {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--text-muted);
+    background: var(--bg-tertiary);
+    padding: 2px 8px;
+    border-radius: 10px;
+}
+
+.branch-badge {
+    display: flex;
+    align-items: center;
+    gap: 3px;
+    font-size: 9px;
+    font-weight: 600;
+    color: white;
+    padding: 2px 8px;
+    border-radius: 10px;
+}
+
+.current-badge {
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--success);
+}
+
+.checkpoint-badge {
+    font-size: 10px;
+    cursor: help;
+}
+
+.node-tags-count {
+    font-size: 9px;
+    margin-left: auto;
+    cursor: help;
+}
+
+.node-message {
+    font-size: 12px;
+    color: var(--text-primary);
+    line-height: 1.4;
+    flex: 1;
+}
+
+.node-footer {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    color: var(--text-muted);
+    margin-top: 4px;
+}
+
+.node-hash {
+    font-size: 10px;
+    font-family: 'JetBrains Mono', monospace;
+}
+
+/* Current/Active Node */
+.message-node.current {
+    border-color: var(--success);
+    border-width: 2px;
+    box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.15), var(--shadow-md);
+}
+
+/* React Flow Overrides */
+.react-flow__node {
+    cursor: pointer;
+}
+
+.react-flow__edge-path {
+    stroke-linecap: round;
+}
+
+.react-flow__controls {
+    background: var(--bg-secondary);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    box-shadow: var(--shadow-sm);
+}
+
+.react-flow__controls-button {
+    background: var(--bg-secondary);
+    border-bottom: 1px solid var(--border-light);
+    color: var(--text-secondary);
+    width: 28px;
+    height: 28px;
+}
+
+.react-flow__controls-button:hover {
+    background: var(--bg-tertiary);
+    color: var(--accent);
+}
+
+.react-flow__controls-button svg {
+    max-width: 14px;
+    max-height: 14px;
+}
+
+.react-flow__minimap {
+    background: var(--bg-secondary);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+}
+
+.react-flow__background {
+    background: var(--bg-canvas);
+}
+
+/* Hidden branches indicator */
+.hidden-branches {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    color: var(--accent);
+    cursor: pointer;
+}

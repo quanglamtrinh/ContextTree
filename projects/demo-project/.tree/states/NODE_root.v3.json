@@ -1,0 +1,13 @@
+{
+  "node_id": "NODE_root",
+  "schema_version": 3,
+  "intent": null,
+  "truths": {},
+  "constraints": {},
+  "blockers": {},
+  "investigations": {},
+  "implementation_map": {},
+  "pointers": {},
+  "created_at": "2026-02-14T06:31:38.512Z",
+  "updated_at": "2026-02-14T06:31:38.512Z"
+}

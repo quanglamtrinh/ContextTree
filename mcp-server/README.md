@@ -70,3 +70,20 @@ Once connected, Claude/Antigravity can:
 1. Read your conversation context via `context://current`
 2. List your modules via `context://modules`
 3. Use tools like `get_context`, `switch_branch`, `create_checkpoint`
+
+## Multi-project mode (ContextTree + projects/*)
+
+The server can serve multiple projects from one process:
+- Base path: `D:/ContextTree`
+- Allowed project roots: `D:/ContextTree` and folders under `D:/ContextTree/projects/*`
+
+Pass `project_root` in each MCP tool call:
+
+```json
+{
+  "project_root": "D:/ContextTree/projects/my-app",
+  "branch": "main"
+}
+```
+
+Each project gets its own `.tree/` inside that project root.

@@ -1,0 +1,47 @@
+{
+  "node_id": "NODE_01KFTDAY0G50V4TCHZ7WKSAVA2",
+  "title": "Implement real-time snapshot in node_committed WS event",
+  "summary": "Added snapshot data to node_committed event so ContextLens displays context immediately without refresh.",
+  "beliefs": [
+    "Real-time snapshot update now works"
+  ],
+  "assumptions": [],
+  "uncertainties": [],
+  "confidence": 0.5,
+  "next_actions": [],
+  "raw_delta": {
+    "title": "Implement real-time snapshot in node_committed WS event",
+    "summary": "Added snapshot data to node_committed event so ContextLens displays context immediately without refresh.",
+    "beliefs": [
+      "Real-time snapshot update now works"
+    ],
+    "assumptions": [],
+    "uncertainties": [],
+    "confidence": 0.5,
+    "next_actions": [],
+    "constraints_add": [],
+    "constraints_remove": [],
+    "decisions_add": [
+      "Include snapshot in node_committed WS event"
+    ],
+    "decisions_remove": [],
+    "facts_add": [
+      "WSEvent interface includes snapshot field",
+      "addCommittedNode accepts and stores snapshot"
+    ],
+    "facts_remove": [],
+    "open_questions_add": [],
+    "open_questions_remove": [],
+    "preferences_add": [],
+    "preferences_remove": [],
+    "entities_add": [],
+    "entities_remove": [],
+    "files_touched_add": [
+      "mcp-server/src/tools.ts",
+      "src/hooks/useTreeSync.ts",
+      "src/stores/appStore.ts"
+    ],
+    "files_touched_remove": []
+  },
+  "created_at": "2026-01-25T11:06:29.265Z"
+}

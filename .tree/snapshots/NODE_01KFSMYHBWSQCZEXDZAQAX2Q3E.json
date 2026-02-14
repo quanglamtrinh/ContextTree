@@ -1,0 +1,50 @@
+{
+  "node_id": "NODE_01KFSMYHBWSQCZEXDZAQAX2Q3E",
+  "title": "Test workflow - verify node creation",
+  "summary": "User requested to test if the READ-ANSWER-WRITE workflow creates a new node correctly.",
+  "beliefs": [
+    "Workflow is functioning correctly",
+    "Node will be created with rev 3"
+  ],
+  "assumptions": [
+    "User wants to verify the full workflow"
+  ],
+  "uncertainties": [
+    "Whether frontend will display the new node in real-time"
+  ],
+  "confidence": 0.5,
+  "next_actions": [],
+  "raw_delta": {
+    "title": "Test workflow - verify node creation",
+    "summary": "User requested to test if the READ-ANSWER-WRITE workflow creates a new node correctly.",
+    "beliefs": [
+      "Workflow is functioning correctly",
+      "Node will be created with rev 3"
+    ],
+    "assumptions": [
+      "User wants to verify the full workflow"
+    ],
+    "uncertainties": [
+      "Whether frontend will display the new node in real-time"
+    ],
+    "confidence": 0.5,
+    "next_actions": [],
+    "constraints_add": [],
+    "constraints_remove": [],
+    "decisions_add": [],
+    "decisions_remove": [],
+    "facts_add": [
+      "Workflow test successful - node created via READ-ANSWER-WRITE pattern"
+    ],
+    "facts_remove": [],
+    "open_questions_add": [],
+    "open_questions_remove": [],
+    "preferences_add": [],
+    "preferences_remove": [],
+    "entities_add": [],
+    "entities_remove": [],
+    "files_touched_add": [],
+    "files_touched_remove": []
+  },
+  "created_at": "2026-01-25T04:00:17.276Z"
+}

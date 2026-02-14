@@ -1,0 +1,45 @@
+{
+  "node_id": "NODE_01KFT20W6FC3XYKYKNCZJV6NDX",
+  "title": "Fix node title display from snapshot",
+  "summary": "Updated getAllNodes to include title from snapshot, frontend now shows title instead of node_id.",
+  "beliefs": [
+    "Node title will now display correctly on tree"
+  ],
+  "assumptions": [],
+  "uncertainties": [],
+  "confidence": 0.5,
+  "next_actions": [],
+  "raw_delta": {
+    "title": "Fix node title display from snapshot",
+    "summary": "Updated getAllNodes to include title from snapshot, frontend now shows title instead of node_id.",
+    "beliefs": [
+      "Node title will now display correctly on tree"
+    ],
+    "assumptions": [],
+    "uncertainties": [],
+    "confidence": 0.5,
+    "next_actions": [],
+    "constraints_add": [],
+    "constraints_remove": [],
+    "decisions_add": [
+      "Node title comes from snapshot.title field"
+    ],
+    "decisions_remove": [],
+    "facts_add": [
+      "getAllNodes now joins with snapshot to get title"
+    ],
+    "facts_remove": [],
+    "open_questions_add": [],
+    "open_questions_remove": [],
+    "preferences_add": [],
+    "preferences_remove": [],
+    "entities_add": [],
+    "entities_remove": [],
+    "files_touched_add": [
+      "mcp-server/src/state-storage.ts",
+      "src/stores/appStore.ts"
+    ],
+    "files_touched_remove": []
+  },
+  "created_at": "2026-01-25T07:48:45.408Z"
+}

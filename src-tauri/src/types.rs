@@ -8,6 +8,39 @@ pub struct CommitNode {
     pub prompt_hash: Option<String>,
     pub model: Option<String>,
     pub branch_context: Option<String>,
+    // Context management fields
+    pub context_summary: Option<String>,
+    pub is_checkpoint: bool,
+    pub tags: Vec<String>,
+    pub token_count: i32,
+    // Progressive Context MVP v2 fields
+    pub parent_context_pack: Option<ContextPack>,
+    pub agent_context_pack: Option<ContextPack>,
+    pub intake_fields: Option<IntakeFields>,
+    pub checkpoint_id: Option<String>,
+    pub summary_text: Option<String>,
+}
+
+/// Context pack containing decisions, facts, and tags
+#[derive(Debug, Clone, Serialize, Deserialize, Default)]
+pub struct ContextPack {
+    #[serde(default)]
+    pub decisions: Vec<String>,
+    #[serde(default)]
+    pub facts: Vec<String>,
+    #[serde(default)]
+    pub tags: Vec<String>,
+}
+
+/// Parsed intake fields from user message
+#[derive(Debug, Clone, Serialize, Deserialize, Default)]
+pub struct IntakeFields {
+    #[serde(default)]
+    pub user_goal: Option<String>,
+    #[serde(default)]
+    pub requirements: Vec<String>,
+    #[serde(default)]
+    pub constraints: Vec<String>,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]

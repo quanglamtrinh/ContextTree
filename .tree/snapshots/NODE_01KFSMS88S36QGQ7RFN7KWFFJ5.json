@@ -1,0 +1,71 @@
+{
+  "node_id": "NODE_01KFSMS88S36QGQ7RFN7KWFFJ5",
+  "title": "Completed Tree Brain Workflow Implementation",
+  "summary": "Implemented full workflow with idempotency, conditional commits, turn_id persistence, and WebSocket tree sync.",
+  "beliefs": [
+    "MCP server is working with new required fields",
+    "turn_id + expected_parent_id are now required",
+    "Frontend will receive tree_sync on connect"
+  ],
+  "assumptions": [
+    "Cursor rule will guide AI to follow READ-ANSWER-WRITE pattern",
+    "turn_ids.jsonl will persist across restarts"
+  ],
+  "uncertainties": [
+    "Whether Cursor rule alwaysApply works correctly",
+    "Frontend tree visualization performance with many nodes"
+  ],
+  "confidence": 0.5,
+  "next_actions": [],
+  "raw_delta": {
+    "title": "Completed Tree Brain Workflow Implementation",
+    "summary": "Implemented full workflow with idempotency, conditional commits, turn_id persistence, and WebSocket tree sync.",
+    "beliefs": [
+      "MCP server is working with new required fields",
+      "turn_id + expected_parent_id are now required",
+      "Frontend will receive tree_sync on connect"
+    ],
+    "assumptions": [
+      "Cursor rule will guide AI to follow READ-ANSWER-WRITE pattern",
+      "turn_ids.jsonl will persist across restarts"
+    ],
+    "uncertainties": [
+      "Whether Cursor rule alwaysApply works correctly",
+      "Frontend tree visualization performance with many nodes"
+    ],
+    "confidence": 0.5,
+    "next_actions": [],
+    "constraints_add": [],
+    "constraints_remove": [],
+    "decisions_add": [
+      "Use hash(user_message) for stable turn_id",
+      "Keep same turn_id on CONFLICT retry",
+      "Server decides commit policy, not AI"
+    ],
+    "decisions_remove": [],
+    "facts_add": [
+      "turn_id and expected_parent_id are REQUIRED fields",
+      "Server skips commit if no real changes (hasRealChanges)",
+      "turn_ids persisted to .tree/logs/turn_ids.jsonl",
+      "WebSocket sends tree_sync on client connect"
+    ],
+    "facts_remove": [],
+    "open_questions_add": [],
+    "open_questions_remove": [],
+    "preferences_add": [],
+    "preferences_remove": [],
+    "entities_add": [],
+    "entities_remove": [],
+    "files_touched_add": [
+      "mcp-server/src/schemas.ts",
+      "mcp-server/src/tools.ts",
+      "mcp-server/src/state-storage.ts",
+      "mcp-server/index.ts",
+      ".cursor/rules/context-tree.mdc",
+      "src/stores/appStore.ts",
+      "src/hooks/useTreeSync.ts"
+    ],
+    "files_touched_remove": []
+  },
+  "created_at": "2026-01-25T03:57:24.154Z"
+}

@@ -20,6 +20,10 @@ pub fn run() {
             commands::ctx_export,
             commands::ctx_checkpoint,
             commands::ctx_suggest_modules,
+            // GUI-specific commands
+            commands::ctx_branch_from_node,
+            commands::ctx_update_context,
+            commands::ctx_get_context_pack,
         ])
         .run(tauri::generate_context!())
         .expect("error while running tauri application");

@@ -1,0 +1,170 @@
+---
+description: Tree Brain Context Management
+globs: ["**/*"]
+alwaysApply: true
+---
+
+## Context Tree Workflow
+
+EVERY conversation turn, follow this pattern:
+
+### 0. DETECT Project Root (before tools)
+Determine `project_root` from the user's active file:
+- If file is under `D:\ContextTree\projects\<name>\...` → `project_root = "D:\ContextTree\projects\<name>"`
+- Otherwise → omit `project_root` (defaults to `D:\ContextTree`)
+
+Pass `project_root` on EVERY tool call. Each project gets its own `.tree/` context.
+
+### 1. READ Phase (Start of turn)
+Call `get_prompt_preamble` with `{ project_root }` FIRST.
+Store `head_node_id` — you MUST pass this as `expected_parent_id` in WRITE phase.
+
+### 2. ANSWER Phase
+Respond to user with awareness of the context preamble.
+
+### 3. WRITE Phase (End of turn — ALWAYS call)
+ALWAYS call `commit_node_update` with ALL required fields.
+Server will decide whether to actually commit based on policy.
+
+### Output Behavior (IMPORTANT)
+
+- **READ Phase**: Silent — do NOT output preamble content to user
+- **ANSWER Phase**: Normal response to user's question  
+- **WRITE Phase**: Silent — do NOT output node creation details to user
+
+User can see new nodes on the Interactive Tree via WebSocket real-time updates.
+Only mention tool results if there's an ERROR that needs user attention.
+
+### Title Format (IMPORTANT)
+
+Title = Intent + Action (verb-first, concise)
+
+Good examples:
+- "Add WS initial tree_sync on connect"
+- "Fix turn_id idempotency + conflict retry"
+- "Implement getAllNodes join nodes+states"
+- "Update cursor rule for silent output"
+
+Bad examples:
+- "User asked about MCP server" (too vague)
+- "Discussion about frontend tech stack" (no action)
+
+Format: `<Verb> <what> <context>`
+
+### Required Fields
+
+```json
+{
+  "turn_id": "<stable_id>",
+  "expected_parent_id": "<head_node_id from READ>",
+  "delta_packet": {
+    "title": "<Verb> <what> <context>",
+    "summary": "Brief summary of what happened",
+    "beliefs": ["What you believe to be true"],
+    "assumptions": ["What you're assuming"],
+    "uncertainties": ["What you're unsure about"],
+    "goal_update": "New goal (only if changed)",
+    "decisions_add": ["New decisions made"],
+    "facts_add": ["New facts learned"],
+    "files_touched_add": ["relative/path/to/file.ts"]
+  }
+}
+```
+
+### turn_id Generation (MUST be stable)
+
+Generate `turn_id` from user message content — NOT from timestamp:
+- Use `hash(user_message_text)` — first 16 chars of content hash
+- Or use unique conversation/message ID if available
+
+NEVER use timestamp alone — retry would generate different ID and break idempotency.
+
+### Response Handling
+
+- `{ ok: true, skipped: true, reason: "no_changes" }` — Normal, no real state changes
+- `{ ok: true, skipped: true, reason: "duplicate_turn" }` — Already committed this turn
+- `{ ok: true, node_id: "..." }` — Successfully committed new node
+
+### Retry on CONFLICT
+
+If commit returns `error.code === 'CONFLICT'`:
+
+1. Call `get_prompt_preamble` again to get new `head_node_id`
+2. **KEEP SAME turn_id** (CONFLICT means nothing was committed yet)
+3. Retry commit with updated `expected_parent_id` only
+
+Example:
+```
+First attempt:  { turn_id: "abc123", expected_parent_id: "NODE_old" } → CONFLICT
+After READ:     { turn_id: "abc123", expected_parent_id: "NODE_new" } → OK
+                ^^^^^^^ SAME turn_id
+```
+
+## Record-Keyed State (V3 Pipeline)
+
+### Key Strategy
+
+All keyed items follow canonical key format:
+- Truths: `fact.<slug>` / `decision.<slug>` / `belief.<slug>`
+- Constraints: `tech.<slug>` / `user.<slug>` / `perf.<slug>`
+- Pointers: `file:<path>` / `node:<id>` / `url:<hash>`
+
+Slug rule: lowercase + dash, ≤ 32 chars
+
+### Delta → State Conversion (automatic)
+
+Server converts v1 delta fields to v3 Record-keyed state automatically:
+- `facts_add` → `truths[fact.<slug>]`
+- `decisions_add` → `truths[decision.<slug>]`
+- `constraints_add` → `constraints[tech.<slug>]`
+- `uncertainties` → `investigations[inv-<id>]`
+- `files_touched_add` → `pointers[file:<path>]`
+
+### PreambleV3 Fields (returned by get_prompt_preamble)
+
+```
+version: "3.0"
+node_id         → use as expected_parent_id
+active_branch   → derived from refs
+intent          → current goal
+truths          → Record<key, TruthEntry>
+constraints     → Record<key, ConstraintEntry>
+blockers_open   → Record<id, BlockerEntry> (open only)
+resolved_blockers_count
+investigations_open → Record<id, InvestigationEntry>
+implementation_map_active → planned/in_progress only
+pointers        → Record<key, PointerEntry>
+change_log      → top 3 recent ChangeItems
+```
+
+### Preamble Compaction
+
+Target: ~800 tokens. If over budget, compaction drops in order:
+1. Low-priority investigations
+2. URL pointers
+3. Limit change_log to 3
+4. Truncate long values (80 chars)
+5. Limit investigations to 5
+6. Limit truths to 10
+7. Limit constraints to 8
+8. Limit file pointers to 5
+9. Truncate intent (150 chars)
+
+Never drop: intent + open blockers
+
+### Storage Layout
+
+```
+.tree/
+├── nodes/<node_id>.json       # NodeMetadata (tree structure)
+├── states/<node_id>.v3.json   # RuntimeStateV3 (Record-keyed)
+├── snapshots/<node_id>.json   # ModelSnapshot (beliefs, assumptions)
+├── diffs/<node_id>.json       # NodeChangeSummary (Added/Changed)
+├── preambles/<node_id>.v3.json # PreambleV3 (compact, cached)
+├── refs/branches.json         # BranchStore
+├── branches/<branch>/HEAD     # HEAD pointer
+├── locks/head.lock            # File-based lock
+├── logs/audit.jsonl           # Audit trail
+├── journal/commits.jsonl      # Crash recovery
+└── ui_debug/<node_id>.json    # Assumptions (not in preamble)
+```

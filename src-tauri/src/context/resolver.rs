@@ -45,11 +45,16 @@ pub fn resolve_path(db: &Database, max_depth: Option<usize>) -> Result<ContextPa
             stopped_at_summary = Some(commit_id.clone());
         }
 
-        // Fetch commit
+        // Fetch commit with context management fields
         let commit: Result<CommitNode> = db.get_connection().query_row(
-            "SELECT id, message, created_at, prompt_hash, model, branch_context FROM commits WHERE id = ?1",
+            "SELECT id, message, created_at, prompt_hash, model, branch_context,
+                    context_summary, is_checkpoint, tags, token_count 
+             FROM commits WHERE id = ?1",
             [&commit_id],
             |row| {
+                let tags_json: String = row.get::<_, Option<String>>(8)?.unwrap_or_else(|| "[]".to_string());
+                let tags: Vec<String> = serde_json::from_str(&tags_json).unwrap_or_default();
+                
                 Ok(CommitNode {
                     id: row.get(0)?,
                     message: row.get(1)?,
@@ -57,6 +62,16 @@ pub fn resolve_path(db: &Database, max_depth: Option<usize>) -> Result<ContextPa
                     prompt_hash: row.get(3)?,
                     model: row.get(4)?,
                     branch_context: row.get(5)?,
+                    context_summary: row.get(6)?,
+                    is_checkpoint: row.get::<_, Option<i32>>(7)?.unwrap_or(0) != 0,
+                    tags,
+                    token_count: row.get::<_, Option<i32>>(9)?.unwrap_or(0),
+                    // MVP v2 fields - defaults
+                    parent_context_pack: None,
+                    agent_context_pack: None,
+                    intake_fields: None,
+                    checkpoint_id: None,
+                    summary_text: None,
                 })
             },
         );

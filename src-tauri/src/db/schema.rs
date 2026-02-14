@@ -1,7 +1,7 @@
 use rusqlite::{Connection, Result};
 
 pub fn create_tables(conn: &Connection) -> Result<()> {
-    // Commits table
+    // Commits table - stores conversation nodes with context management
     conn.execute(
         "CREATE TABLE IF NOT EXISTS commits (
             id TEXT PRIMARY KEY,
@@ -9,7 +9,17 @@ pub fn create_tables(conn: &Connection) -> Result<()> {
             created_at INTEGER NOT NULL,
             prompt_hash TEXT,
             model TEXT,
-            branch_context TEXT
+            branch_context TEXT,
+            context_summary TEXT,
+            is_checkpoint INTEGER DEFAULT 0,
+            tags TEXT DEFAULT '[]',
+            token_count INTEGER DEFAULT 0,
+            -- Progressive Context MVP v2 fields
+            parent_context_pack TEXT DEFAULT '{}',
+            agent_context_pack TEXT DEFAULT '{}',
+            intake_fields TEXT DEFAULT '{}',
+            checkpoint_id TEXT,
+            summary_text TEXT
         )",
         [],
     )?;

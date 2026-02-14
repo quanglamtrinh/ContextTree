@@ -1,0 +1,17 @@
+{
+  "node_id": "NODE_root",
+  "schema_version": 2,
+  "intent": null,
+  "truths": [],
+  "constraints": [],
+  "blockers": [],
+  "investigations": [],
+  "implementation_map": [],
+  "pointers": {
+    "files": [],
+    "nodes": [],
+    "urls": []
+  },
+  "created_at": "2026-01-25T02:07:54.304Z",
+  "updated_at": "2026-01-30T01:45:19.755Z"
+}

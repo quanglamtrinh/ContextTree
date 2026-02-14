@@ -1,0 +1,154 @@
+{
+  "node_id": "NODE_01KFT3RGGW29CQ0K4CY3JD04EZ",
+  "schema_version": 2,
+  "intent": "Build AI Conversation Branching Tool with state folding architecture",
+  "truths": [
+    {
+      "key": "fact.0",
+      "value": "ContextLens shows beliefs, assumptions, uncertainties, next_actions, confidence",
+      "domain": "general",
+      "source": "model"
+    },
+    {
+      "key": "fact.1",
+      "value": "getAllNodes now joins with snapshot to get title",
+      "domain": "general",
+      "source": "model"
+    },
+    {
+      "key": "fact.2",
+      "value": "getAllNodes returns full snapshot for each node",
+      "domain": "general",
+      "source": "model"
+    },
+    {
+      "key": "fact.3",
+      "value": "MCP server compiled to CommonJS",
+      "domain": "general",
+      "source": "model"
+    },
+    {
+      "key": "fact.4",
+      "value": "Port 9876 used for WebSocket",
+      "domain": "general",
+      "source": "model"
+    },
+    {
+      "key": "fact.5",
+      "value": "ReactFlow library used for tree visualization",
+      "domain": "general",
+      "source": "model"
+    },
+    {
+      "key": "fact.6",
+      "value": "Server skips commit if no real changes (hasRealChanges)",
+      "domain": "general",
+      "source": "model"
+    },
+    {
+      "key": "fact.7",
+      "value": "State stored in .tree/ directory",
+      "domain": "general",
+      "source": "model"
+    },
+    {
+      "key": "fact.8",
+      "value": "Tauri uses native WebView instead of bundling Chromium",
+      "domain": "general",
+      "source": "model"
+    },
+    {
+      "key": "fact.9",
+      "value": "turn_id and expected_parent_id are REQUIRED fields",
+      "domain": "general",
+      "source": "model"
+    },
+    {
+      "key": "fact.10",
+      "value": "turn_ids persisted to .tree/logs/turn_ids.jsonl",
+      "domain": "general",
+      "source": "model"
+    },
+    {
+      "key": "fact.11",
+      "value": "WebSocket sends tree_sync on client connect",
+      "domain": "general",
+      "source": "model"
+    },
+    {
+      "key": "fact.12",
+      "value": "Workflow test successful - node created via READ-ANSWER-WRITE pattern",
+      "domain": "general",
+      "source": "model"
+    },
+    {
+      "key": "decision.0",
+      "value": "Compile TypeScript to JavaScript for MCP server",
+      "domain": "architecture",
+      "source": "model"
+    },
+    {
+      "key": "decision.1",
+      "value": "Display snapshot data in ContextLens on node select",
+      "domain": "architecture",
+      "source": "model"
+    },
+    {
+      "key": "decision.2",
+      "value": "Keep same turn_id on CONFLICT retry",
+      "domain": "architecture",
+      "source": "model"
+    },
+    {
+      "key": "decision.3",
+      "value": "Node title comes from snapshot.title field",
+      "domain": "architecture",
+      "source": "model"
+    },
+    {
+      "key": "decision.4",
+      "value": "Server decides commit policy, not AI",
+      "domain": "architecture",
+      "source": "model"
+    },
+    {
+      "key": "decision.5",
+      "value": "Use file-based storage instead of SQLite",
+      "domain": "architecture",
+      "source": "model"
+    },
+    {
+      "key": "decision.6",
+      "value": "Use hash(user_message) for stable turn_id",
+      "domain": "architecture",
+      "source": "model"
+    },
+    {
+      "key": "decision.7",
+      "value": "Use Tauri + React + Vite for frontend desktop app",
+      "domain": "architecture",
+      "source": "model"
+    }
+  ],
+  "constraints": [],
+  "blockers": [],
+  "investigations": [],
+  "implementation_map": [],
+  "pointers": {
+    "files": [
+      ".cursor/rules/context-tree.mdc",
+      "mcp-server/index.ts",
+      "mcp-server/src/schemas.ts",
+      "mcp-server/src/state-storage.ts",
+      "mcp-server/src/tools.ts",
+      "src/App.css",
+      "src/components/ContextLens/index.tsx",
+      "src/hooks/useTreeSync.ts",
+      "src/stores/appStore.ts"
+    ],
+    "nodes": [],
+    "urls": []
+  },
+  "created_at": "2026-01-25T08:19:08.446Z",
+  "updated_at": "2026-01-30T01:45:19.744Z"
+}

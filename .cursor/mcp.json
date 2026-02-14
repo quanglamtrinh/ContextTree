@@ -1,0 +1,11 @@
+{
+    "mcpServers": {
+        "context-git": {
+            "command": "node",
+            "args": [
+                "D:/ContextTree/mcp-server/dist/index.js",
+                "D:/ContextTree"
+            ]
+        }
+    }
+}
