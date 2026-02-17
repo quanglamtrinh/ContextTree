@@ -1,0 +1,12 @@
+{
+  "added": [
+    {
+      "kind": "truth",
+      "change_type": "added",
+      "key": "fact.main-branch-remains-source-of-tr",
+      "after": "Main branch remains source of truth",
+      "domain": "general"
+    }
+  ],
+  "changed": []
+}

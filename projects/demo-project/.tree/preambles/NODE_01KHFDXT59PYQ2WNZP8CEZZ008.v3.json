@@ -1,0 +1,42 @@
+{
+  "version": "3.0",
+  "node_id": "NODE_01KHFDXT59PYQ2WNZP8CEZZ008",
+  "parent_id": "NODE_01KHFDXT4VX8J0294YTJQWQ0FA",
+  "active_branch": "feature/oauth",
+  "intent": null,
+  "truths": {
+    "fact.baseline-requirements-captured": {
+      "key": "fact.baseline-requirements-captured",
+      "value": "Baseline requirements captured",
+      "domain": "general",
+      "source": "model"
+    },
+    "fact.oauth-provider-integration-spike": {
+      "key": "fact.oauth-provider-integration-spike",
+      "value": "OAuth provider integration spike",
+      "domain": "general",
+      "source": "model"
+    },
+    "fact.oauth-callback-validation-added": {
+      "key": "fact.oauth-callback-validation-added",
+      "value": "OAuth callback validation added",
+      "domain": "general",
+      "source": "model"
+    }
+  },
+  "constraints": {},
+  "blockers_open": {},
+  "resolved_blockers_count": 0,
+  "investigations_open": {},
+  "implementation_map_active": {},
+  "pointers": {},
+  "change_log": [
+    {
+      "kind": "truth",
+      "change_type": "added",
+      "key": "fact.oauth-callback-validation-added",
+      "after": "OAuth callback validation added",
+      "domain": "general"
+    }
+  ]
+}

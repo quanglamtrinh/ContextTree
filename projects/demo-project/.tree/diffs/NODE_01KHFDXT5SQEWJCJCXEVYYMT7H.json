@@ -1,0 +1,12 @@
+{
+  "added": [
+    {
+      "kind": "truth",
+      "change_type": "added",
+      "key": "fact.mobile-navigation-prototype-crea",
+      "after": "Mobile navigation prototype created",
+      "domain": "general"
+    }
+  ],
+  "changed": []
+}

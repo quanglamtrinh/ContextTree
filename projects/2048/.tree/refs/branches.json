@@ -1,0 +1,12 @@
+{
+  "branches": [
+    {
+      "name": "main",
+      "head_node_id": "NODE_01KHF99CFCDFCWQ2BQVKA214XX",
+      "created_at": "2026-02-14T23:55:29.147Z",
+      "updated_at": "2026-02-14T23:55:29.147Z"
+    }
+  ],
+  "current_branch": "main",
+  "detached_head": null
+}

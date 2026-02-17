@@ -1,0 +1,26 @@
+{
+  "node_id": "NODE_01KHFDXT5SQEWJCJCXEVYYMT7H",
+  "schema_version": 3,
+  "intent": null,
+  "truths": {
+    "fact.baseline-requirements-captured": {
+      "key": "fact.baseline-requirements-captured",
+      "value": "Baseline requirements captured",
+      "domain": "general",
+      "source": "model"
+    },
+    "fact.mobile-navigation-prototype-crea": {
+      "key": "fact.mobile-navigation-prototype-crea",
+      "value": "Mobile navigation prototype created",
+      "domain": "general",
+      "source": "model"
+    }
+  },
+  "constraints": {},
+  "blockers": {},
+  "investigations": {},
+  "implementation_map": {},
+  "pointers": {},
+  "created_at": "2026-02-15T01:16:32.754Z",
+  "updated_at": "2026-02-15T01:16:32.825Z"
+}

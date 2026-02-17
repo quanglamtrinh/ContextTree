@@ -1,0 +1,12 @@
+{
+  "added": [
+    {
+      "kind": "truth",
+      "change_type": "added",
+      "key": "fact.oauth-provider-integration-spike",
+      "after": "OAuth provider integration spike",
+      "domain": "general"
+    }
+  ],
+  "changed": []
+}

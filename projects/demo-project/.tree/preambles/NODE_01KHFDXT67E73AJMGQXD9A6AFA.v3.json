@@ -1,0 +1,42 @@
+{
+  "version": "3.0",
+  "node_id": "NODE_01KHFDXT67E73AJMGQXD9A6AFA",
+  "parent_id": "NODE_01KHFDXT5SQEWJCJCXEVYYMT7H",
+  "active_branch": "feature/mobile",
+  "intent": null,
+  "truths": {
+    "fact.baseline-requirements-captured": {
+      "key": "fact.baseline-requirements-captured",
+      "value": "Baseline requirements captured",
+      "domain": "general",
+      "source": "model"
+    },
+    "fact.mobile-navigation-prototype-crea": {
+      "key": "fact.mobile-navigation-prototype-crea",
+      "value": "Mobile navigation prototype created",
+      "domain": "general",
+      "source": "model"
+    },
+    "fact.touch-interaction-refinements-ap": {
+      "key": "fact.touch-interaction-refinements-ap",
+      "value": "Touch interaction refinements applied",
+      "domain": "general",
+      "source": "model"
+    }
+  },
+  "constraints": {},
+  "blockers_open": {},
+  "resolved_blockers_count": 0,
+  "investigations_open": {},
+  "implementation_map_active": {},
+  "pointers": {},
+  "change_log": [
+    {
+      "kind": "truth",
+      "change_type": "added",
+      "key": "fact.touch-interaction-refinements-ap",
+      "after": "Touch interaction refinements applied",
+      "domain": "general"
+    }
+  ]
+}

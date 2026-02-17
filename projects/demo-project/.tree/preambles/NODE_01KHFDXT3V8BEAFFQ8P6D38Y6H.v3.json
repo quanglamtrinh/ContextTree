@@ -1,0 +1,30 @@
+{
+  "version": "3.0",
+  "node_id": "NODE_01KHFDXT3V8BEAFFQ8P6D38Y6H",
+  "parent_id": "NODE_root",
+  "active_branch": "feature/mobile",
+  "intent": null,
+  "truths": {
+    "fact.baseline-requirements-captured": {
+      "key": "fact.baseline-requirements-captured",
+      "value": "Baseline requirements captured",
+      "domain": "general",
+      "source": "model"
+    }
+  },
+  "constraints": {},
+  "blockers_open": {},
+  "resolved_blockers_count": 0,
+  "investigations_open": {},
+  "implementation_map_active": {},
+  "pointers": {},
+  "change_log": [
+    {
+      "kind": "truth",
+      "change_type": "added",
+      "key": "fact.baseline-requirements-captured",
+      "after": "Baseline requirements captured",
+      "domain": "general"
+    }
+  ]
+}

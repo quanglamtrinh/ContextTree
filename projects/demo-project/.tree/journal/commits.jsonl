@@ -1,0 +1,6 @@
+{"node_id":"NODE_01KHFDXT3V8BEAFFQ8P6D38Y6H","parent_id":"NODE_root","branch":"main","title":"Define main architecture baseline","ts":"2026-02-15T01:16:32.764Z"}
+{"node_id":"NODE_01KHFDXT4DD3FDNVRP7ZBPENR1","parent_id":"NODE_01KHFDXT3V8BEAFFQ8P6D38Y6H","branch":"main","title":"Continue main implementation path","ts":"2026-02-15T01:16:32.781Z"}
+{"node_id":"NODE_01KHFDXT4VX8J0294YTJQWQ0FA","parent_id":"NODE_01KHFDXT3V8BEAFFQ8P6D38Y6H","branch":"feature/oauth","title":"Prototype OAuth login branch","ts":"2026-02-15T01:16:32.795Z"}
+{"node_id":"NODE_01KHFDXT59PYQ2WNZP8CEZZ008","parent_id":"NODE_01KHFDXT4VX8J0294YTJQWQ0FA","branch":"feature/oauth","title":"Refine OAuth callback handling","ts":"2026-02-15T01:16:32.809Z"}
+{"node_id":"NODE_01KHFDXT5SQEWJCJCXEVYYMT7H","parent_id":"NODE_01KHFDXT3V8BEAFFQ8P6D38Y6H","branch":"feature/mobile","title":"Prototype mobile-first UX branch","ts":"2026-02-15T01:16:32.825Z"}
+{"node_id":"NODE_01KHFDXT67E73AJMGQXD9A6AFA","parent_id":"NODE_01KHFDXT5SQEWJCJCXEVYYMT7H","branch":"feature/mobile","title":"Refine mobile interaction flow","ts":"2026-02-15T01:16:32.839Z"}

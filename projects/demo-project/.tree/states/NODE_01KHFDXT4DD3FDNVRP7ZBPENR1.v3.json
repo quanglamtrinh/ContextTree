@@ -1,0 +1,26 @@
+{
+  "node_id": "NODE_01KHFDXT4DD3FDNVRP7ZBPENR1",
+  "schema_version": 3,
+  "intent": null,
+  "truths": {
+    "fact.baseline-requirements-captured": {
+      "key": "fact.baseline-requirements-captured",
+      "value": "Baseline requirements captured",
+      "domain": "general",
+      "source": "model"
+    },
+    "fact.main-branch-remains-source-of-tr": {
+      "key": "fact.main-branch-remains-source-of-tr",
+      "value": "Main branch remains source of truth",
+      "domain": "general",
+      "source": "model"
+    }
+  },
+  "constraints": {},
+  "blockers": {},
+  "investigations": {},
+  "implementation_map": {},
+  "pointers": {},
+  "created_at": "2026-02-15T01:16:32.754Z",
+  "updated_at": "2026-02-15T01:16:32.781Z"
+}

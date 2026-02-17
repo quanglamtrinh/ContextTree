@@ -1,0 +1,48 @@
+{
+  "added": [
+    {
+      "kind": "truth",
+      "change_type": "added",
+      "key": "fact.2048-game-now-uses-a-dark-theme-",
+      "after": "2048 game now uses a dark theme with #1a1a2e background",
+      "domain": "general"
+    },
+    {
+      "kind": "truth",
+      "change_type": "added",
+      "key": "fact.tile-colors-2-4-use-dark-purple-",
+      "after": "Tile colors 2/4 use dark purple-blue tones; 8-64 use warm muted tones; 128+ use gold/amber tones",
+      "domain": "general"
+    },
+    {
+      "kind": "truth",
+      "change_type": "added",
+      "key": "fact.score-containers-buttons-and-lin",
+      "after": "Score containers, buttons, and links use purple-tinted dark colors",
+      "domain": "general"
+    },
+    {
+      "kind": "truth",
+      "change_type": "added",
+      "key": "decision.chose-deep-navy-1a1a2e-as-page-b",
+      "after": "Chose deep navy (#1a1a2e) as page background for a premium dark feel",
+      "domain": "architecture"
+    },
+    {
+      "kind": "truth",
+      "change_type": "added",
+      "key": "decision.used-purple-tinted-accents-5a4a8",
+      "after": "Used purple-tinted accents (#5a4a8a) for buttons and score containers to differentiate from the original brown tones",
+      "domain": "architecture"
+    },
+    {
+      "kind": "pointer",
+      "change_type": "added",
+      "key": "file:projects/2048/2048/style/main.css",
+      "after": "projects/2048/2048/style/main.css",
+      "pointer_type": "file",
+      "path": "projects/2048/2048/style/main.css"
+    }
+  ],
+  "changed": []
+}

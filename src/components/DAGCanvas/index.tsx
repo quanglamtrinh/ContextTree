@@ -76,15 +76,15 @@ function MessageNode({ data }: { data: any }) {
     );
 }
 
-// Branch color palette (Solarized)
+// Branch color palette
 const BRANCH_COLORS: Record<string, string> = {
-    'main': '#268bd2',
-    'feature/oauth': '#2aa198',
-    'feature/mobile': '#b58900',
+    'main': '#6366f1',
+    'feature/oauth': '#10B981',
+    'feature/mobile': '#F59E0B',
 };
 
 function getBranchColor(branchName: string): string {
-    return BRANCH_COLORS[branchName] || '#6c71c4';
+    return BRANCH_COLORS[branchName] || '#8B5CF6';
 }
 
 const nodeTypes = {

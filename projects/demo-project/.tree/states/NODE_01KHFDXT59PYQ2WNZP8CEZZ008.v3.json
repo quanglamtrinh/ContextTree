@@ -1,0 +1,32 @@
+{
+  "node_id": "NODE_01KHFDXT59PYQ2WNZP8CEZZ008",
+  "schema_version": 3,
+  "intent": null,
+  "truths": {
+    "fact.baseline-requirements-captured": {
+      "key": "fact.baseline-requirements-captured",
+      "value": "Baseline requirements captured",
+      "domain": "general",
+      "source": "model"
+    },
+    "fact.oauth-provider-integration-spike": {
+      "key": "fact.oauth-provider-integration-spike",
+      "value": "OAuth provider integration spike",
+      "domain": "general",
+      "source": "model"
+    },
+    "fact.oauth-callback-validation-added": {
+      "key": "fact.oauth-callback-validation-added",
+      "value": "OAuth callback validation added",
+      "domain": "general",
+      "source": "model"
+    }
+  },
+  "constraints": {},
+  "blockers": {},
+  "investigations": {},
+  "implementation_map": {},
+  "pointers": {},
+  "created_at": "2026-02-15T01:16:32.754Z",
+  "updated_at": "2026-02-15T01:16:32.809Z"
+}

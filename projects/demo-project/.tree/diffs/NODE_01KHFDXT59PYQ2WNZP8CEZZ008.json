@@ -1,0 +1,12 @@
+{
+  "added": [
+    {
+      "kind": "truth",
+      "change_type": "added",
+      "key": "fact.oauth-callback-validation-added",
+      "after": "OAuth callback validation added",
+      "domain": "general"
+    }
+  ],
+  "changed": []
+}

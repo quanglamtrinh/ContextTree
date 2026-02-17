@@ -1,0 +1,36 @@
+{
+  "version": "3.0",
+  "node_id": "NODE_01KHFDXT4DD3FDNVRP7ZBPENR1",
+  "parent_id": "NODE_01KHFDXT3V8BEAFFQ8P6D38Y6H",
+  "active_branch": "main",
+  "intent": null,
+  "truths": {
+    "fact.baseline-requirements-captured": {
+      "key": "fact.baseline-requirements-captured",
+      "value": "Baseline requirements captured",
+      "domain": "general",
+      "source": "model"
+    },
+    "fact.main-branch-remains-source-of-tr": {
+      "key": "fact.main-branch-remains-source-of-tr",
+      "value": "Main branch remains source of truth",
+      "domain": "general",
+      "source": "model"
+    }
+  },
+  "constraints": {},
+  "blockers_open": {},
+  "resolved_blockers_count": 0,
+  "investigations_open": {},
+  "implementation_map_active": {},
+  "pointers": {},
+  "change_log": [
+    {
+      "kind": "truth",
+      "change_type": "added",
+      "key": "fact.main-branch-remains-source-of-tr",
+      "after": "Main branch remains source of truth",
+      "domain": "general"
+    }
+  ]
+}

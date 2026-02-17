@@ -1,0 +1,12 @@
+{
+  "added": [
+    {
+      "kind": "truth",
+      "change_type": "added",
+      "key": "fact.baseline-requirements-captured",
+      "after": "Baseline requirements captured",
+      "domain": "general"
+    }
+  ],
+  "changed": []
+}

@@ -1,0 +1,12 @@
+{
+  "added": [
+    {
+      "kind": "truth",
+      "change_type": "added",
+      "key": "fact.touch-interaction-refinements-ap",
+      "after": "Touch interaction refinements applied",
+      "domain": "general"
+    }
+  ],
+  "changed": []
+}
